@@ -1,0 +1,14 @@
+#!/bin/bash
+set -uo pipefail
+
+SYS=/sys/devices/platform/asus-nb-wmi/fnlock
+STATE=/var/lib/asus-fnlock/state
+
+value=$(cat "$SYS" 2>/dev/null || true)
+case "$value" in
+  0|1)
+    mkdir -p /var/lib/asus-fnlock
+    tmp="$STATE.tmp.$$"
+    printf '%s\n' "$value" >"$tmp" && mv -f "$tmp" "$STATE"
+    ;;
+esac

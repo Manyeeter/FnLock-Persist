@@ -1,0 +1,14 @@
+# Kernel module build artifacts
+module/*.o
+module/*.ko
+module/*.mod
+module/*.mod.c
+module/.*
+module/modules.order
+module/Module.symvers
+module/Module.markers
+*.zst
+
+# Editors / OS
+*.swp
+.DS_Store

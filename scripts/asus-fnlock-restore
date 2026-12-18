@@ -1,0 +1,30 @@
+#!/bin/bash
+set -uo pipefail
+
+SYS=/sys/devices/platform/asus-nb-wmi/fnlock
+STATE=/var/lib/asus-fnlock/state
+
+for _ in $(seq 1 100); do
+  [ -e "$SYS" ] && break
+  sleep 0.2
+done
+
+if [ ! -e "$SYS" ]; then
+  echo "asus-fnlock-restore: $SYS not found" >&2
+  exit 1
+fi
+
+mkdir -p /var/lib/asus-fnlock
+value=$(cat "$STATE" 2>/dev/null || true)
+case "$value" in
+  0|1) ;;
+  *)
+    value=1
+    printf '%s\n' "$value" >"$STATE"
+    ;;
+esac
+
+current=$(cat "$SYS" 2>/dev/null || true)
+if [ "$current" != "$value" ]; then
+  printf '%s\n' "$value" >"$SYS"
+fi

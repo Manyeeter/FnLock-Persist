@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux-omarchy
+Target = linux-omarchy-headers
+
+[Action]
+Description = Rebuilding patched asus-wmi Fn lock module...
+When = PostTransaction
+Exec = /usr/local/bin/asus-fnlock-rebuild-all

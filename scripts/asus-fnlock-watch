@@ -1,0 +1,22 @@
+#!/bin/bash
+set -uo pipefail
+
+SYS=/sys/devices/platform/asus-nb-wmi/fnlock
+STATE=/var/lib/asus-fnlock/state
+
+mkdir -p /var/lib/asus-fnlock
+old=$(cat "$STATE" 2>/dev/null || true)
+
+while :; do
+  if ! read -r cur <"$SYS" 2>/dev/null; then
+    sleep 1
+    continue
+  fi
+  if [ "$cur" != "$old" ]; then
+    tmp="$STATE.tmp.$$"
+    if printf '%s\n' "$cur" >"$tmp" && mv -f "$tmp" "$STATE"; then
+      old=$cur
+    fi
+  fi
+  sleep 0.5
+done

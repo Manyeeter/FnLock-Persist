@@ -1,0 +1,13 @@
+[Unit]
+Description=Restore saved ASUS Fn lock state
+After=systemd-udevd.service
+Before=display-manager.service greetd.service
+ConditionPathExists=/sys/devices/platform/asus-nb-wmi
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/asus-fnlock-restore
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

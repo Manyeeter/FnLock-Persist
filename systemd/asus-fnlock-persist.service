@@ -1,0 +1,13 @@
+[Unit]
+Description=Remember ASUS Fn lock state changes
+After=asus-fnlock-restore.service
+Requires=asus-fnlock-restore.service
+
+[Service]
+ExecStart=/usr/local/bin/asus-fnlock-watch
+ExecStop=/usr/local/bin/asus-fnlock-save
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
