@@ -7,6 +7,7 @@ ConditionPathExists=/sys/devices/platform/asus-nb-wmi
 [Service]
 Type=oneshot
 ExecStart=/usr/local/bin/asus-fnlock-restore
+TimeoutStartSec=5
 RemainAfterExit=yes
 
 [Install]

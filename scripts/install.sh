@@ -43,7 +43,7 @@ else
 fi
 chmod 0644 "$STATE"
 
-/usr/local/bin/asus-fnlock-build-module "$(uname -r)"
+/usr/local/bin/asus-fnlock-rebuild-all
 
 systemctl daemon-reload
 systemctl enable asus-fnlock-restore.service asus-fnlock-persist.service

@@ -9,6 +9,7 @@ for build in /usr/lib/modules/*/build; do
   [ -f "$build/Makefile" ] || continue
   kver=$(basename "$(dirname "$build")")
   if ! /usr/local/bin/asus-fnlock-build-module "$kver"; then
+    echo "asus-fnlock-rebuild-all: failed for $kver" >&2
     status=1
   fi
 done

@@ -4,14 +4,17 @@ set -uo pipefail
 SYS=/sys/devices/platform/asus-nb-wmi/fnlock
 STATE=/var/lib/asus-fnlock/state
 
-for _ in $(seq 1 100); do
+# asus-wmi creates the attribute during probe; give udev a short bounded time
+# to finish that. Never hold up the display manager for long if the patched
+# module is missing: Fn lock persistence is optional, boot is not.
+for _ in $(seq 1 10); do
   [ -e "$SYS" ] && break
   sleep 0.2
 done
 
 if [ ! -e "$SYS" ]; then
-  echo "asus-fnlock-restore: $SYS not found" >&2
-  exit 1
+  echo "asus-fnlock-restore: $SYS not found; skipping restore" >&2
+  exit 0
 fi
 
 mkdir -p /var/lib/asus-fnlock

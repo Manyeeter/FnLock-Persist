@@ -11,7 +11,8 @@ the saved value at boot.
 ## Contents
 
 - `module/` — patched `asus-wmi` kernel module source (`asus-wmi.c`,
-  `asus-wmi.h`, `Makefile`).
+  `asus-wmi.h`, `Makefile`), kept in sync with the current `linux-omarchy`
+  kernel plus the Fn lock sysfs attribute patch.
 - `scripts/`
   - `asus-fnlock-save` — save the current sysfs value.
   - `asus-fnlock-restore` — restore the saved value at boot.
@@ -42,9 +43,15 @@ The saved state lives in `/var/lib/asus-fnlock/state`.
 ## Notes
 
 - Requires kernel headers for the running kernel (`/usr/lib/modules/$(uname -r)/build`).
+- If a kernel update breaks the out-of-tree module, `asus-fnlock-restore`
+  waits at most 2 seconds and then skips restoring Fn lock instead of delaying
+  login. Check the build with
+  `sudo /usr/local/bin/asus-fnlock-build-module "$(uname -r)"` and pacman's
+  hook output in `/var/log/pacman.log`.
 - `verify.sh` writes to the sysfs attribute and restarts services; review it
   before running.
-- The module source is based on the Linux kernel `asus-wmi` driver.
+- The module source is based on the Linux kernel `asus-wmi` driver from stable
+  v7.3.10 with the Omarchy platform patches applied.
 
 ## License
 

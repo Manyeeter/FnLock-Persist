@@ -17,7 +17,15 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 cp "$SRC/Makefile" "$SRC/asus-wmi.c" "$SRC/asus-wmi.h" "$tmp/"
-make -C "$BUILD" M="$tmp" modules >/dev/null
+if ! make -C "$BUILD" M="$tmp" modules >"$tmp/build.log" 2>&1; then
+  cat "$tmp/build.log" >&2
+  echo "asus-fnlock-build-module: build failed for $KVER" >&2
+  exit 1
+fi
+if [ ! -f "$tmp/asus-wmi.ko" ]; then
+  echo "asus-fnlock-build-module: build produced no asus-wmi.ko for $KVER" >&2
+  exit 1
+fi
 
 mkdir -p "$UPDATE_DIR"
 rm -f "$UPDATE_DIR/asus-wmi.ko" "$UPDATE_DIR/asus-wmi.ko.zst"
